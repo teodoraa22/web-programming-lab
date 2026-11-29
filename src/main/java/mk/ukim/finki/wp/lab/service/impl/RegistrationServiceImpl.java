@@ -1,5 +1,6 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import mk.ukim.finki.wp.lab.model.Registration;
 import mk.ukim.finki.wp.lab.model.Workshop;
@@ -17,6 +18,7 @@ public class RegistrationServiceImpl implements RegistrationService {
     private final RegistrationRepository registrationRepository;
 
     @Override
+    @Transactional
     public Registration register(String workshopTitle, String participantName, String participantEmail, int numberOfSeats) {
         if (workshopTitle == null || workshopTitle.isEmpty() || participantName == null || participantName.isEmpty()
                 || participantEmail == null || participantEmail.isEmpty()
@@ -33,7 +35,7 @@ public class RegistrationServiceImpl implements RegistrationService {
 
         workshop.setCapacity(workshop.getCapacity() - numberOfSeats);
 
-        Registration registration = new Registration(workshopTitle, participantName, participantEmail, numberOfSeats);
+        Registration registration = new Registration(workshop, participantName, participantEmail, numberOfSeats);
         return registrationRepository.save(registration);
     }
 

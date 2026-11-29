@@ -25,12 +25,25 @@ public class WorkshopServiceImpl implements WorkshopService {
 
     @Override
     public List<Workshop> search(String text, Double maxPrice) {
-        return workshopRepository.search(text, maxPrice);
+        boolean filterByText = text != null && !text.isBlank();
+        String lower = filterByText ? text.toLowerCase() : null;
+
+        return workshopRepository.findAll().stream()
+                .filter(w -> !filterByText
+                        || w.getTitle().toLowerCase().contains(lower)
+                        || w.getCategory().toLowerCase().contains(lower))
+                .filter(w -> maxPrice == null || w.getPrice() <= maxPrice)
+                .toList();
     }
 
     @Override
     public Optional<Workshop> findById(Long id) {
         return workshopRepository.findById(id);
+    }
+
+    @Override
+    public List<Workshop> findAllByInstructor(Long instructorId) {
+        return workshopRepository.findAllByInstructor_Id(instructorId);
     }
 
     @Override

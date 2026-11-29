@@ -1,21 +1,29 @@
 package mk.ukim.finki.wp.lab.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import mk.ukim.finki.wp.lab.bootstrap.DataHolder;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
-@AllArgsConstructor
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Workshop {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    public String title;
-    public String category;
-    public Double price;
-    public Integer capacity;
+
+    private String title;
+    private String category;
+    private double price;
+    private int capacity;
+
+    @ManyToOne
     private Instructor instructor;
 
-    public Workshop(String title, String category, Double price, Integer capacity, Instructor instructor) {
-        this.id = (long) (Math.random() * 1000);
+    public Workshop(String title, String category, double price, int capacity, Instructor instructor) {
         this.title = title;
         this.category = category;
         this.price = price;
