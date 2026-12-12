@@ -59,6 +59,15 @@
         <input type="submit" value="Filter">
     </form>
 
+    <!-- Филтер по рејтинг -->
+    <form th:action="@{/workshops}" method="GET">
+        <h2>Filter by rating:</h2>
+        <label>Rating greater than:</label>
+        <input type="number" name="minRating" min="0" step="0.5"
+               th:value="${minRating}">
+        <input type="submit" value="Filter">
+    </form>
+
     <h2>All workshops:</h2>
     <p><a th:href="@{/workshops/workshop-form}">Add new workshop</a></p>
     <table>
@@ -68,6 +77,8 @@
             <th>Price (MKD)</th>
             <th>Free seats</th>
             <th>Instructor</th>
+            <th>Rating Average</th>
+            <th>Add Rating</th>
             <th>Actions</th>
         </tr>
         <tr th:each="w : ${workshops}">
@@ -76,6 +87,13 @@
             <td th:text="${w.price}"></td>
             <td th:text="${w.capacity}"></td>
             <td th:text="${w.instructor != null ? w.instructor.name + ' ' + w.instructor.surname : '-'}"></td>
+            <td th:text="${w.getAvgRating() != null ? #numbers.formatDecimal(w.getAvgRating(), 1, 2) : 'No ratings yet'}"></td>
+            <td>
+                <form th:action="@{/workshops/rate/{id}(id=${w.id})}" method="post">
+                    <input type="number" name="rating" min="1" max="5" step="0.5" required>
+                    <button type="submit">Add Rating</button>
+                </form>
+            </td>
             <td>
                 <a th:href="@{/workshops/workshop-form/{id}(id=${w.id})}">Edit</a>
                 <form class="inline" th:action="@{/workshops/delete/{id}(id=${w.id})}" method="POST">

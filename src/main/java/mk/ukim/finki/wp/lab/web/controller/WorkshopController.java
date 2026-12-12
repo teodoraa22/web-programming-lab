@@ -30,6 +30,7 @@ public class WorkshopController {
     public String getWorkshopsPage(@RequestParam(required = false) String text,
                                    @RequestParam(required = false) Double maxPrice,
                                    @RequestParam(required = false) Long instructorId,
+                                   @RequestParam(required = false) Double minRating,
                                    @RequestParam(required = false) String errorMessage,
                                    Model model){
         if (text == null || text.isEmpty()) {
@@ -39,6 +40,8 @@ public class WorkshopController {
         List<Workshop> workshops;
         if (instructorId != null) {
             workshops = workshopService.findAllByInstructor(instructorId);
+        } else if (minRating != null) {
+            workshops = workshopService.findAllByRatingGreaterThan(minRating);
         } else if (text != null || maxPrice != null) {
             workshops = workshopService.search(text, maxPrice);
         } else {
@@ -48,6 +51,7 @@ public class WorkshopController {
         model.addAttribute("workshops", workshops);
         model.addAttribute("instructors", instructorService.findAll());
         model.addAttribute("selectedInstructorId", instructorId);
+        model.addAttribute("minRating", minRating);
 
         if (errorMessage != null) {
             model.addAttribute("errorMessage", errorMessage);
@@ -109,5 +113,17 @@ public class WorkshopController {
     public String getAddWorkshopPage(Model model) {
         model.addAttribute("instructors", instructorService.findAll());
         return "workshop-form";
+    }
+
+    @PostMapping("/workshops/rate/{id}")
+    public String addRating(@PathVariable Long id, @RequestParam Double rating) {
+        try {
+            workshopService.addRating(id, rating);
+            return "redirect:/workshops";
+        }
+        catch (IllegalArgumentException exception) {
+            String errorMessage = URLEncoder.encode(exception.getMessage(), StandardCharsets.UTF_8);
+            return "redirect:/workshops?errorMessage=" + errorMessage;
+        }
     }
 }

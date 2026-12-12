@@ -86,8 +86,21 @@ public class WorkshopServiceImpl implements WorkshopService {
         }
     }
 
+    public Workshop addRating(Long workshopId, Double rating) {
+        Workshop workshop = workshopRepository.findById(workshopId)
+                .orElseThrow(() -> new IllegalArgumentException("Workshop not found"));
+
+        workshop.addRating(rating);
+        return workshopRepository.save(workshop);
+    }
+
     private Instructor findInstructor(Long id) {
         return instructorRepository.findById(id)
                 .orElseThrow(() -> new InvalidArgumentException("Instructor not found"));
+    }
+
+    @Override
+    public List<Workshop> findAllByRatingGreaterThan(Double minRating) {
+        return workshopRepository.findAllByAvgRatingGreaterThan(minRating);
     }
 }

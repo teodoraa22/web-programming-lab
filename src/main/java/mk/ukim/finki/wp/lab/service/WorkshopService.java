@@ -13,4 +13,6 @@ public interface WorkshopService {
     Workshop create(String title, String category, Double price, Integer capacity, Long instructorId);
     Workshop update(Long id, String title, String category, Double price, Integer capacity, Long instructorId);
     void deleteById(Long id);
+    Workshop addRating(Long workshopId, Double rating);
+    List<Workshop> findAllByRatingGreaterThan(Double rating);
 }
