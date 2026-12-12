@@ -95,6 +95,9 @@ public class WorkshopServiceImpl implements WorkshopService {
     }
 
     private Instructor findInstructor(Long id) {
+        if (id == null) {
+            throw new InvalidArgumentException("Instructor not selected");
+        }
         return instructorRepository.findById(id)
                 .orElseThrow(() -> new InvalidArgumentException("Instructor not found"));
     }
@@ -102,5 +105,25 @@ public class WorkshopServiceImpl implements WorkshopService {
     @Override
     public List<Workshop> findAllByRatingGreaterThan(Double minRating) {
         return workshopRepository.findAllByAvgRatingGreaterThan(minRating);
+    }
+
+    @Override
+    public boolean canEdit(Long workshopId, String username, boolean isAdmin) {
+        if (isAdmin) {
+            return true;
+        }
+        if (username == null) {
+            return false;
+        }
+        return workshopRepository.findById(workshopId)
+                .map(Workshop::getInstructor)
+                .map(Instructor::getUsername)
+                .map(username::equals)
+                .orElse(false);
+    }
+
+    @Override
+    public List<Workshop> findAllByInstructorUsername(String username) {
+        return workshopRepository.findAllByInstructor_Username(username);
     }
 }

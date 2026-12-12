@@ -15,4 +15,6 @@ public interface WorkshopService {
     void deleteById(Long id);
     Workshop addRating(Long workshopId, Double rating);
     List<Workshop> findAllByRatingGreaterThan(Double rating);
+    boolean canEdit(Long workshopId, String remoteUser, boolean admin);
+    List<Workshop> findAllByInstructorUsername(String username);
 }

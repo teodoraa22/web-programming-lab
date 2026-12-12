@@ -31,7 +31,8 @@ public class RegistrationController {
                            Model model) {
         try {
             Registration registration = registrationService
-                    .register(workshopTitle, participantName, participantEmail, numSeats == null ? 0 : numSeats);
+                    .register(workshopTitle, participantName, participantEmail,
+                            numSeats == null ? 0 : numSeats, request.getRemoteUser());
 
             model.addAttribute("registration", registration);
             model.addAttribute("ipAddress", request.getRemoteAddr());

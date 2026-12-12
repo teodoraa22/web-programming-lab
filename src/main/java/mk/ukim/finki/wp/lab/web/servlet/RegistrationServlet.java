@@ -49,8 +49,8 @@ public class RegistrationServlet extends HttpServlet {
         int numberOfSeats = parseSeats(req.getParameter("numSeats"));
 
         try {
-            Registration registration = registrationService.register(workshopTitle, participantName, participantEmail, numberOfSeats);
-
+            Registration registration = registrationService.register(workshopTitle, participantName, participantEmail,
+                    numberOfSeats, req.getRemoteUser());
             IWebExchange webExchange = JakartaServletWebApplication
                     .buildApplication(getServletContext())
                     .buildExchange(req, resp);

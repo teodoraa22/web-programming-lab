@@ -6,6 +6,9 @@ import java.util.List;
 
 public interface RegistrationService {
     Registration register(String workshopTitle, String participantName,
-                          String participantEmail, int numberOfSeats);
+                          String participantEmail, int numberOfSeats, String username);
     List<Registration> listAll();
+    List<Registration> findAllByUsername(String username);
+    void cancel(Long registrationId, String username);
+    List<Registration> findAllByWorkshopId(Long workshopId);
 }

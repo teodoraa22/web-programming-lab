@@ -21,12 +21,14 @@ public class Registration {
     private String participantName;
     private String participantEmail;
     private int numberOfSeats;
+    private String username;
 
     public Registration(Workshop workshop, String participantName,
-                        String participantEmail, int numberOfSeats) {
+                        String participantEmail, int numberOfSeats, String username) {
         this.workshop = workshop;
         this.participantName = participantName;
         this.participantEmail = participantEmail;
         this.numberOfSeats = numberOfSeats;
+        this.username = username;
     }
 }

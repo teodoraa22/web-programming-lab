@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="utf-8">
     <title>Workshop Registration - Choose a Workshop</title>
     <style type="text/css">
         body {
-            width: 800px;
+            width: 900px;
             margin: auto;
             font-family: Arial, sans-serif;
         }
@@ -27,16 +28,39 @@
         .error {
             color: red;
         }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, td, th {
+            border: 1px solid #333;
+        }
+        th {
+            background-color: #2E86C1;
+            color: white;
+            padding: 10px;
+        }
+        td {
+            padding: 8px;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .inline {
+            display: inline;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
-<header>
-    <h1>Welcome to our Workshop Registration App</h1>
-</header>
+<!-- заглавие: Најава / Најавен корисник + Одјава -->
+<div th:replace="~{header :: header}"></div>
+
 <main>
-    <!-- Display the errorMessage here (only if it exists), using the "error" class -->
     <p class="error" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
 
+    <!-- Пребарување (достапно за сите) -->
     <form th:action="@{/workshops}" method="GET">
         <h2>Search workshops:</h2>
         <label>Title or category contains:</label>
@@ -46,7 +70,7 @@
         <input type="submit" value="Search">
     </form>
 
-    <!-- Филтер по инструктор -->
+    <!-- Филтер по инструктор (достапно за сите) -->
     <form th:action="@{/workshops}" method="GET">
         <h2>Filter by instructor:</h2>
         <select name="instructorId">
@@ -59,7 +83,7 @@
         <input type="submit" value="Filter">
     </form>
 
-    <!-- Филтер по рејтинг -->
+    <!-- Филтер по рејтинг (достапно за сите) -->
     <form th:action="@{/workshops}" method="GET">
         <h2>Filter by rating:</h2>
         <label>Rating greater than:</label>
@@ -69,7 +93,13 @@
     </form>
 
     <h2>All workshops:</h2>
-    <p><a th:href="@{/workshops/workshop-form}">Add new workshop</a></p>
+
+    <!-- Додавање: само ADMIN и INSTRUCTOR -->
+    <p sec:authorize="hasAnyRole('ADMIN','INSTRUCTOR')">
+        <a th:href="@{/workshops/workshop-form}">Add new workshop</a>
+    </p>
+
+    <!-- Табела: надвор од формата за регистрација (форма во форма не е дозволена) -->
     <table>
         <tr>
             <th>Title</th>
@@ -88,30 +118,42 @@
             <td th:text="${w.capacity}"></td>
             <td th:text="${w.instructor != null ? w.instructor.name + ' ' + w.instructor.surname : '-'}"></td>
             <td th:text="${w.getAvgRating() != null ? #numbers.formatDecimal(w.getAvgRating(), 1, 2) : 'No ratings yet'}"></td>
+
+            <!-- Оценување: само за најавени корисници -->
             <td>
-                <form th:action="@{/workshops/rate/{id}(id=${w.id})}" method="post">
+                <form th:if="${currentUsername != null}" class="inline"
+                      th:action="@{/workshops/rate/{id}(id=${w.id})}" method="post">
                     <input type="number" name="rating" min="1" max="5" step="0.5" required>
                     <button type="submit">Add Rating</button>
                 </form>
+                <span th:if="${currentUsername == null}">-</span>
             </td>
+
             <td>
-                <a th:href="@{/workshops/workshop-form/{id}(id=${w.id})}">Edit</a>
-                <form class="inline" th:action="@{/workshops/delete/{id}(id=${w.id})}" method="POST">
+                <!-- ADMIN го гледа копчето кај сите работилници -->
+                <a sec:authorize="hasRole('ADMIN')"
+                   th:href="@{/workshops/workshop-form/{id}(id=${w.id})}">Edit</a>
+
+                <!-- INSTRUCTOR само кај своите работилници -->
+                <th:block sec:authorize="hasRole('INSTRUCTOR')">
+                    <a th:if="${w.instructor != null and w.instructor.username == currentUsername}"
+                       th:href="@{/workshops/workshop-form/{id}(id=${w.id})}">Edit</a>
+                </th:block>
+
+                <!-- Избриши: само ADMIN -->
+                <form sec:authorize="hasRole('ADMIN')" class="inline"
+                      th:action="@{/workshops/delete/{id}(id=${w.id})}" method="POST">
                     <input type="submit" value="Delete">
                 </form>
             </td>
         </tr>
     </table>
 
-    <form th:action="@{/registration}" method="POST">
+    <!-- Регистрација: само USER -->
+    <form sec:authorize="hasRole('USER')" th:action="@{/registration}" method="POST">
         <h2>Choose a workshop:</h2>
-        <!-- Display a radio button for each workshop,
-             the value should be the workshop title
-             and the displayed text should be:
-             Title: <title>, Category: <category>, Price: <price> MKD, Free seats: <capacity>
-             Workshops with 0 free seats are shown, but their radio button is disabled -->
 
-        <div th:each="w : ${workshops}">
+        <div class="workshop-option" th:each="w : ${workshops}">
             <input type="radio" name="workshopTitle"
                    th:value="${w.title}" th:disabled="${w.capacity == 0}">
             <span th:text="|Title: ${w.title}, Category: ${w.category}, Price: ${w.price} MKD, Free seats: ${w.capacity}|"></span>
@@ -128,6 +170,11 @@
         <br/>
         <input type="submit" value="Register">
     </form>
+
+    <!-- Ненајавен корисник: порака наместо форма -->
+    <p sec:authorize="!isAuthenticated()">
+        <a th:href="@{/login}">Најавете се</a> за да се регистрирате на работилница.
+    </p>
 </main>
 </body>
 </html>

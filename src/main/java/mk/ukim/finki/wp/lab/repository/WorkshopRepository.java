@@ -14,4 +14,5 @@ public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
 
     @Query("select w from Workshop w join w.ratings r group by w having avg(r) >= :minRating")
     List<Workshop> findAllByAvgRatingGreaterThan(@Param("minRating") Double minRating);
+    List<Workshop> findAllByInstructor_Username(String username);
 }

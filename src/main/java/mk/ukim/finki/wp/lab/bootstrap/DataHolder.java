@@ -25,9 +25,9 @@ public class DataHolder {
     @PostConstruct
     public void init() {
         if (instructorRepository.count() == 0) {
-            instructorRepository.save(new Instructor("Ana", "Petrovska", "ana.petrovska@example.com", "Art & Crafts"));
-            instructorRepository.save(new Instructor("Marko", "Trajkovski", "marko.trajkovski@example.com", "Cooking & Drinks"));
-            instructorRepository.save(new Instructor("Elena", "Stojanova", "elena.stojanova@example.com", "Photography"));
+            instructorRepository.save(new Instructor("Ana", "Petrovska", "ana.petrovska@example.com", "Art & Crafts", "ana.petrovska"));
+            instructorRepository.save(new Instructor("Marko", "Trajkovski", "marko.trajkovski@example.com", "Cooking & Drinks", "marko.trajkovski"));
+            instructorRepository.save(new Instructor("Elena", "Stojanova", "elena.stojanova@example.com", "Photography", "elena.stojanova"));
         }
 
         if (workshopRepository.count() == 0) {

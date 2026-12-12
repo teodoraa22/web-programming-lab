@@ -26,6 +26,7 @@
         }
     </style>
 </head>
+<div th:replace="~{header :: header}"></div>
 <body>
 <h1 th:text="${workshop} ? 'Edit workshop' : 'Add new workshop'"></h1>
 
@@ -54,8 +55,13 @@
                th:value="${workshop?.capacity}">
     </div>
 
-    <!-- се прикажува име и презиме, се праќа id -->
-    <div class="field">
+    <!-- INSTRUCTOR: само неговото име и презиме; ADMIN: селект листа -->
+    <div class="field" th:if="${isInstructor}">
+        <label>Instructor</label>
+        <span th:text="${currentInstructor.name + ' ' + currentInstructor.surname}"></span>
+    </div>
+
+    <div class="field" th:unless="${isInstructor}">
         <label for="instructorId">Instructor</label>
         <select id="instructorId" name="instructorId">
             <option th:each="i : ${instructors}"

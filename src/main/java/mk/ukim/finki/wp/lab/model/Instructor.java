@@ -22,13 +22,17 @@ public class Instructor {
     private String email;
     private String expertise;
 
+    @Column(unique = true)
+    private String username;
+
     @OneToMany(mappedBy = "instructor")
     private List<Workshop> workshops;
 
-    public Instructor(String name, String surname, String email, String expertise) {
+    public Instructor(String name, String surname, String email, String expertise,  String username) {
         this.name = name;
         this.surname = surname;
         this.email = email;
         this.expertise = expertise;
+        this.username = username;
     }
 }
