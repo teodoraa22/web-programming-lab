@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Access denied</title>
+    <style type="text/css">
+        body { width: 600px; margin: auto; font-family: Arial, sans-serif; }
+        h1 { color: #c0392b; }
+    </style>
+</head>
+<body>
+<div th:replace="~{header :: header}"></div>
+
+<h1>Пристапот е одбиен</h1>
+
+<p>Немате дозвола за пристап до оваа страна.</p>
+<p th:if="${currentUsername != null}">
+    Најавен корисник: <b th:text="${currentUsername}"></b>
+</p>
+
+<p><a th:href="@{/workshops}">Назад кон работилниците</a></p>
+</body>
+</html>

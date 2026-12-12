@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>My Registrations</title>
+    <style type="text/css">
+        body { width: 900px; margin: auto; font-family: Arial, sans-serif; }
+        h1 { color: #333; }
+        .error { color: red; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        table, td, th { border: 1px solid #333; }
+        th { background-color: #2E86C1; color: white; padding: 10px; }
+        td { padding: 8px; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        .inline { display: inline; margin: 0; }
+    </style>
+</head>
+<body>
+<div th:replace="~{header :: header}"></div>
+
+<h1>My Registrations</h1>
+
+<p class="error" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+
+<p th:if="${#lists.isEmpty(registrations)}">You have no registrations yet.</p>
+
+<table th:unless="${#lists.isEmpty(registrations)}">
+    <tr>
+        <th>Workshop</th>
+        <th>Instructor</th>
+        <th>Seats</th>
+        <th>Total price (MKD)</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="r : ${registrations}">
+        <td th:text="${r.workshop.title}"></td>
+        <td th:text="${r.workshop.instructor != null ? r.workshop.instructor.name + ' ' + r.workshop.instructor.surname : '-'}"></td>
+        <td th:text="${r.numberOfSeats}"></td>
+        <td th:text="${r.workshop.price * r.numberOfSeats}"></td>
+        <td>
+            <form class="inline" th:action="@{/my-registrations/{id}/cancel(id=${r.id})}" method="POST">
+                <input type="submit" value="Откажи">
+            </form>
+        </td>
+    </tr>
+</table>
+
+<p><a th:href="@{/workshops}">Back to workshops</a></p>
+</body>
+</html>

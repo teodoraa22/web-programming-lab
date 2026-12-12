@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>My Workshops</title>
+    <style type="text/css">
+        body { width: 1000px; margin: auto; font-family: Arial, sans-serif; }
+        h1 { color: #333; }
+        .error { color: red; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        table, td, th { border: 1px solid #333; }
+        th { background-color: #2E86C1; color: white; padding: 10px; }
+        td { padding: 8px; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<div th:replace="~{header :: header}"></div>
+
+<h1>My Workshops</h1>
+
+<p class="error" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+
+<p><a th:href="@{/workshops/workshop-form}">Add new workshop</a></p>
+
+<p th:if="${#lists.isEmpty(stats)}">You have no workshops yet.</p>
+
+<table th:unless="${#lists.isEmpty(stats)}">
+    <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Price (MKD)</th>
+        <th>Free seats</th>
+        <th>Registrations</th>
+        <th>Reserved seats</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="s : ${stats}">
+        <td th:text="${s.workshop.title}"></td>
+        <td th:text="${s.workshop.category}"></td>
+        <td th:text="${s.workshop.price}"></td>
+        <td th:text="${s.workshop.capacity}"></td>
+        <td th:text="${s.registrationsCount}"></td>
+        <td th:text="${s.reservedSeats}"></td>
+        <td>
+            <a th:href="@{/workshops/workshop-form/{id}(id=${s.workshop.id})}">Уреди</a>
+            |
+            <a th:href="@{/my-workshops/{id}/participants(id=${s.workshop.id})}">Учесници</a>
+        </td>
+    </tr>
+</table>
+
+<p><a th:href="@{/workshops}">Back to workshops</a></p>
+</body>
+</html>

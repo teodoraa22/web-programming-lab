@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Најава</title>
+    <style type="text/css">
+        body {
+            width: 400px;
+            margin: 80px auto;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            color: #333;
+        }
+        .field {
+            margin: 12px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 4px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+<h1>Најава</h1>
+
+<p class="error" th:if="${param.error}">Погрешно корисничко име или лозинка.</p>
+<p class="success" th:if="${param.logout}">Успешно се одјавивте.</p>
+
+<form th:action="@{/login}" method="POST">
+    <div class="field">
+        <label for="username">Корисничко име</label>
+        <input type="text" id="username" name="username" autofocus>
+    </div>
+    <div class="field">
+        <label for="password">Лозинка</label>
+        <input type="password" id="password" name="password">
+    </div>
+    <input type="submit" value="Најави се">
+</form>
+
+<p><a th:href="@{/workshops}">Назад кон работилниците</a></p>
+</body>
+</html>
